@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tra Sao Hạn 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8cc80;
+    --red: #8b1a1a;
+    --red-dark: #5a0e0e;
+    --cream: #fdf6e9;
+    --dark: #1a0f0a;
+    --text: #2d1f14;
+    --muted: #7a6555;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--dark);
+    min-height: 100vh;
+    color: var(--cream);
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(139,26,26,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%);
+  }
+
+  .header {
+    text-align: center;
+    padding: 36px 20px 24px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+  }
+
+  .header::before {
+    content: '☰';
+    display: block;
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 6vw, 38px);
+    color: var(--gold);
+    line-height: 1.2;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.3);
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .year-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-top: 10px;
+    border: 1px solid rgba(201,168,76,0.3);
+    letter-spacing: 1px;
+  }
+
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  .form-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    color: var(--cream);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input[type="number"]:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  input[type="number"]::placeholder { color: rgba(255,255,255,0.2); font-size: 14px; }
+
+  .gender-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gender-btn {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(201,168,76,0.25);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .gender-btn.active {
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    border-color: var(--gold);
+    color: var(--gold-light);
+    box-shadow: 0 4px 20px rgba(139,26,26,0.4);
+  }
+
+  .btn-lookup {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    color: var(--dark);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-lookup:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(201,168,76,0.4); }
+  .btn-lookup:active { transform: translateY(0); }
+
+  /* Result */
+  .result-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 16px;
+    padding: 24px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-card.show { display: block; }
+
+  .result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .result-name-year h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+
+  .result-name-year p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .result-age {
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+
+  .result-age .age-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .result-age .age-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .sao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .sao-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .sao-item .sao-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .sao-item .sao-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+
+  .sao-item.sao-chinh { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.06); }
+  .sao-item.sao-phu { border-color: rgba(139,26,26,0.4); background: rgba(139,26,26,0.08); }
+  .sao-item.sao-phu .sao-name { color: #e07070; }
+
+  .error-msg {
+    color: #e07070;
+    font-size: 13px;
+    margin-top: 8px;
+    text-align: center;
+    display: none;
+  }
+
+  /* Bulk section */
+  .section-divider {
+    text-align: center;
+    margin: 28px 0 20px;
+    position: relative;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+  }
+
+  .section-divider span {
+    background: var(--dark);
+    position: relative;
+    padding: 0 16px;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .bulk-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .bulk-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .bulk-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    color: var(--cream);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+    min-height: 120px;
+    transition: border-color 0.2s;
+    line-height: 1.8;
+  }
+
+  textarea:focus { border-color: var(--gold); }
+  textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+  .btn-bulk {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 10px;
+    color: var(--gold);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-bulk:hover { background: rgba(201,168,76,0.18); }
+
+  .bulk-results {
+    margin-top: 16px;
+    display: none;
+  }
+
+  .bulk-results.show { display: block; }
+
+  .bulk-result-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bulk-result-item .person-info {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .bulk-result-item .person-sao {
+    font-size: 13px;
+    color: var(--gold);
+    text-align: right;
+  }
+
+  .bulk-result-item .can-chi {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 2px;
+  }
+
+  .btn-copy {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: transparent;
+    border: 1px dashed rgba(201,168,76,0.3);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-copy:hover { border-color: var(--gold); color: var(--gold); }
+
+  .footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: rgba(255,255,255,0.15);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Tra Sao Hạn</h1>
+  <p>Theo lịch âm — Dành cho các gia đình trong xã</p>
+  <div class="year-badge">🐍 Năm Ất Tỵ 2025 · Xem hạn 2026</div>
+</div>
+
+<div class="container">
+
+  <!-- SINGLE LOOKUP -->
+  <div class="form-card">
+    <div class="form-group">
+      <label>Năm sinh dương lịch</label>
+      <input type="number" id="birthYear" placeholder="Ví dụ: 1975" min="1945" max="2025">
+    </div>
+    <div class="form-group">
+      <label>Giới tính</label>
+      <div class="gender-group">
+        <button class="gender-btn active" id="btnNam" onclick="selectGender('nam')">👨 Nam</button>
+        <button class="gender-btn" id="btnNu" onclick="selectGender('nu')">👩 Nữ</button>
+      </div>
+    </div>
+    <button class="btn-lookup" onclick="lookup()">🔍 Tra Sao Hạn</button>
+    <p class="error-msg" id="errMsg">Vui lòng nhập năm sinh từ 1945 đến 2025</p>
+  </div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-header">
+      <div class="result-name-year">
+        <h3 id="resCanChi"></h3>
+        <p id="resMeta"></p>
+      </div>
+      <div class="result-age">
+        <div class="age-num" id="resAge"></div>
+        <div class="age-label">Tuổi âm</div>
+      </div>
+    </div>
+    <div class="sao-grid">
+      <div class="sao-item sao-chinh">
+        <div class="sao-label">⭐ Sao chính</div>
+        <div class="sao-name" id="resSaoChinh"></div>
+      </div>
+      <div class="sao-item sao-phu">
+        <div class="sao-label">🌑 Sao phụ</div>
+        <div class="sao-name" id="resSaoPhu"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK LOOKUP -->
+  <div class="section-divider"><span>Tra nhiều người cùng lúc</span></div>
+
+  <div class="bulk-card">
+    <h3>Nhập danh sách</h3>
+    <p>Mỗi dòng một người theo định dạng:<br><strong style="color:var(--gold-light)">Tên, năm sinh, giới tính (nam/nữ)</strong><br>Ví dụ: <em style="color:rgba(255,255,255,0.4)">Nguyễn Văn A, 1975, nam</em></p>
+    <textarea id="bulkInput" placeholder="Nguyễn Văn A, 1975, nam
+Trần Thị B, 1982, nữ
+Lê Văn C, 1960, nam
+..."></textarea>
+    <button class="btn-bulk" onclick="bulkLookup()">📋 Tra tất cả</button>
+
+    <div class="bulk-results" id="bulkResults"></div>
+  </div>
+
+</div>
+
+<div class="footer">Công cụ tra cứu dân gian · Chỉ mang tính tham khảo</div>
+
+<script>
+const DATA = {
+  1945:{can:"Ất Dậu",tuoi:82,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  1946:{can:"Bính Tuất",tuoi:81,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  1947:{can:"Đinh Hợi",tuoi:80,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  1948:{can:"Mậu Tý",tuoi:79,nam:"Kế Đô – Diêm Vương",nu:"Thái Dương – Thiên La"},
+  1949:{can:"Kỷ Sửu",tuoi:78,nam:"Vân Hớn – Địa Võng",nu:"La Hầu – Địa Võng"},
+  1950:{can:"Canh Dần",tuoi:77,nam:"Thái Dương – Thiên La",nu:"Thổ Tú – Diêm Vương"},
+  1951:{can:"Tân Mão",tuoi:76,nam:"Thái Bạch – Toán Tận",nu:"Thái Âm – Huỳnh Tuyền"},
+  1952:{can:"Nhâm Thìn",tuoi:75,nam:"Thủy Diệu – Thiên Tinh",nu:"Mộc Đức – Tam Kheo"},
+  1953:{can:"Quý Tỵ",tuoi:74,nam:"Thổ Tú – Ngũ Mộ",nu:"Vân Hớn – Ngũ Mộ"},
+  1954:{can:"Giáp Ngọ",tuoi:73,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  1955:{can:"Ất Mùi",tuoi:72,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  1956:{can:"Bính Thân",tuoi:71,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  1957:{can:"Đinh Dậu",tuoi:70,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  1958:{can:"Mậu Tuất",tuoi:69,nam:"Vân Hớn – Địa Võng",nu:"La Hầu – Địa Võng"},
+  1959:{can:"Kỷ Hợi",tuoi:68,nam:"Thái Dương – Thiên La",nu:"Thổ Tú – Diêm Vương"},
+  1960:{can:"Canh Tý",tuoi:67,nam:"Thái Bạch – Toán Tận",nu:"Thái Âm – Huỳnh Tuyền"},
+  1961:{can:"Tân Sửu",tuoi:66,nam:"Thủy Diệu – Thiên Tinh",nu:"Mộc Đức – Tam Kheo"},
+  1962:{can:"Nhâm Dần",tuoi:65,nam:"Thổ Tú – Ngũ Mộ",nu:"Vân Hớn – Ngũ Mộ"},
+  1963:{can:"Quý Mão",tuoi:64,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  1964:{can:"Giáp Thìn",tuoi:63,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  1965:{can:"Ất Tỵ",tuoi:62,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  1966:{can:"Bính Ngọ",tuoi:61,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  1967:{can:"Đinh Mùi",tuoi:60,nam:"Vân Hớn – Thiên La",nu:"La Hầu – Diêm Vương"},
+  1968:{can:"Mậu Thân",tuoi:59,nam:"Thái Dương – Thiên La",nu:"Thổ Tú – Diêm Vương"},
+  1969:{can:"Kỷ Dậu",tuoi:58,nam:"Thái Bạch – Toán Tận",nu:"Thái Âm – Huỳnh Tuyền"},
+  1970:{can:"Canh Tuất",tuoi:57,nam:"Thủy Diệu – Thiên Tinh",nu:"Mộc Đức – Tam Kheo"},
+  1971:{can:"Tân Hợi",tuoi:56,nam:"Thổ Tú – Ngũ Mộ",nu:"Vân Hớn – Ngũ Mộ"},
+  1972:{can:"Nhâm Tý",tuoi:55,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  1973:{can:"Quý Sửu",tuoi:54,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  1974:{can:"Giáp Dần",tuoi:53,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  1975:{can:"Ất Mão",tuoi:52,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  1976:{can:"Bính Thìn",tuoi:51,nam:"Vân Hớn – Thiên La",nu:"La Hầu – Diêm Vương"},
+  1977:{can:"Đinh Tỵ",tuoi:50,nam:"Thái Dương – Toán Tận",nu:"Thổ Tú – Huỳnh Tuyền"},
+  1978:{can:"Mậu Ngọ",tuoi:49,nam:"Thái Bạch – Toán Tận",nu:"Thái Âm – Huỳnh Tuyền"},
+  1979:{can:"Kỷ Mùi",tuoi:48,nam:"Thủy Diệu – Thiên Tinh",nu:"Mộc Đức – Tam Kheo"},
+  1980:{can:"Canh Thân",tuoi:47,nam:"Thổ Tú – Ngũ Mộ",nu:"Vân Hớn – Ngũ Mộ"},
+  1981:{can:"Tân Dậu",tuoi:46,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  1982:{can:"Nhâm Tuất",tuoi:45,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  1983:{can:"Quý Hợi",tuoi:44,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  1984:{can:"Giáp Tý",tuoi:43,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  1985:{can:"Ất Sửu",tuoi:42,nam:"Vân Hớn – Thiên La",nu:"La Hầu – Diêm Vương"},
+  1986:{can:"Bính Dần",tuoi:41,nam:"Thái Dương – Toán Tận",nu:"Thổ Tú – Huỳnh Tuyền"},
+  1987:{can:"Đinh Mão",tuoi:40,nam:"Thái Bạch – Thiên Tinh",nu:"Thái Âm – Tam Kheo"},
+  1988:{can:"Mậu Thìn",tuoi:39,nam:"Thủy Diệu – Thiên Tinh",nu:"Mộc Đức – Tam Kheo"},
+  1989:{can:"Kỷ Tỵ",tuoi:38,nam:"Thổ Tú – Ngũ Mộ",nu:"Vân Hớn – Ngũ Mộ"},
+  1990:{can:"Canh Ngọ",tuoi:37,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  1991:{can:"Tân Mùi",tuoi:36,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  1992:{can:"Nhâm Thân",tuoi:35,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  1993:{can:"Quý Dậu",tuoi:34,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  1994:{can:"Giáp Tuất",tuoi:33,nam:"Vân Hớn – Thiên La",nu:"La Hầu – Diêm Vương"},
+  1995:{can:"Ất Hợi",tuoi:32,nam:"Thái Dương – Toán Tận",nu:"Thổ Tú – Huỳnh Tuyền"},
+  1996:{can:"Bính Tý",tuoi:31,nam:"Thái Bạch – Thiên Tinh",nu:"Thái Âm – Tam Kheo"},
+  1997:{can:"Đinh Sửu",tuoi:30,nam:"Thủy Diệu – Ngũ Mộ",nu:"Mộc Đức – Ngũ Mộ"},
+  1998:{can:"Mậu Dần",tuoi:29,nam:"Thổ Tú – Ngũ Mộ",nu:"Vân Hớn – Ngũ Mộ"},
+  1999:{can:"Kỷ Mão",tuoi:28,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  2000:{can:"Canh Thìn",tuoi:27,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  2001:{can:"Tân Tỵ",tuoi:26,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  2002:{can:"Nhâm Ngọ",tuoi:25,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  2003:{can:"Quý Mùi",tuoi:24,nam:"Vân Hớn – Thiên La",nu:"La Hầu – Diêm Vương"},
+  2004:{can:"Giáp Thân",tuoi:23,nam:"Thái Dương – Toán Tận",nu:"Thổ Tú – Huỳnh Tuyền"},
+  2005:{can:"Ất Dậu",tuoi:22,nam:"Thái Bạch – Thiên Tinh",nu:"Thái Âm – Tam Kheo"},
+  2006:{can:"Bính Tuất",tuoi:21,nam:"Thủy Diệu – Ngũ Mộ",nu:"Mộc Đức – Ngũ Mộ"},
+  2007:{can:"Đinh Hợi",tuoi:20,nam:"Thổ Tú – Tam Kheo",nu:"Vân Hớn – Thiên Tinh"},
+  2008:{can:"Mậu Tý",tuoi:19,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  2009:{can:"Kỷ Sửu",tuoi:18,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  2010:{can:"Canh Dần",tuoi:17,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  2011:{can:"Tân Mão",tuoi:16,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  2012:{can:"Nhâm Thìn",tuoi:15,nam:"Vân Hớn – Thiên La",nu:"La Hầu – Diêm Vương"},
+  2013:{can:"Quý Tỵ",tuoi:14,nam:"Thái Dương – Toán Tận",nu:"Thổ Tú – Huỳnh Tuyền"},
+  2014:{can:"Giáp Ngọ",tuoi:13,nam:"Thái Bạch – Thiên Tinh",nu:"Thái Âm – Tam Kheo"},
+  2015:{can:"Ất Mùi",tuoi:12,nam:"Thủy Diệu – Ngũ Mộ",nu:"Mộc Đức – Ngũ Mộ"},
+  2016:{can:"Bính Thân",tuoi:11,nam:"Thổ Tú – Tam Kheo",nu:"Vân Hớn – Thiên Tinh"},
+  2017:{can:"Đinh Dậu",tuoi:10,nam:"La Hầu – Tam Kheo",nu:"Kế Đô – Thiên Tinh"},
+  2018:{can:"Mậu Tuất",tuoi:9,nam:"Mộc Đức – Huỳnh Tuyền",nu:"Thủy Diệu – Toán Tận"},
+  2019:{can:"Kỷ Hợi",tuoi:8,nam:"Thái Âm – Diêm Vương",nu:"Thái Bạch – Thiên La"},
+  2020:{can:"Canh Tý",tuoi:7,nam:"Kế Đô – Địa Võng",nu:"Thái Dương – Địa Võng"},
+  2021:{can:"Tân Sửu",tuoi:6,nam:"Vân Hớn – Thiên La",nu:"La Hầu – Diêm Vương"},
+  2022:{can:"Nhâm Dần",tuoi:5,nam:"Thái Dương – Toán Tận",nu:"Thổ Tú – Huỳnh Tuyền"},
+  2023:{can:"Quý Mão",tuoi:4,nam:"Thái Bạch – Thiên Tinh",nu:"Thái Âm – Tam Kheo"},
+  2024:{can:"Giáp Thìn",tuoi:3,nam:"Thủy Diệu – Ngũ Mộ",nu:"Mộc Đức – Ngũ Mộ"},
+  2025:{can:"Ất Tỵ",tuoi:2,nam:"Thổ Tú – Tam Kheo",nu:"Vân Hớn – Thiên Tinh"}
+};
+
+let gender = 'nam';
+
+function selectGender(g) {
+  gender = g;
+  document.getElementById('btnNam').classList.toggle('active', g === 'nam');
+  document.getElementById('btnNu').classList.toggle('active', g === 'nu');
+}
+
+function getSao(year, g) {
+  const d = DATA[year];
+  if (!d) return null;
+  const saoStr = g === 'nu' ? d.nu : d.nam;
+  const parts = saoStr.split(' – ');
+  return { canChi: d.can, tuoi: d.tuoi, chinh: parts[0], phu: parts[1] || '' };
+}
+
+function lookup() {
+  const yr = parseInt(document.getElementById('birthYear').value);
+  const err = document.getElementById('errMsg');
+  const card = document.getElementById('resultCard');
+
+  if (!yr || yr < 1945 || yr > 2025) {
+    err.style.display = 'block';
+    card.classList.remove('show');
+    return;
+  }
+  err.style.display = 'none';
+
+  const r = getSao(yr, gender);
+  if (!r) return;
+
+  document.getElementById('resCanChi').textContent = yr + ' · ' + r.canChi;
+  document.getElementById('resMeta').textContent = (gender === 'nam' ? '👨 Nam mạng' : '👩 Nữ mạng') + ' · Năm 2026';
+  document.getElementById('resAge').textContent = r.tuoi;
+  document.getElementById('resSaoChinh').textContent = r.chinh;
+  document.getElementById('resSaoPhu').textContent = r.phu;
+  card.classList.add('show');
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function bulkLookup() {
+  const lines = document.getElementById('bulkInput').value.trim().split('\n');
+  const container = document.getElementById('bulkResults');
+  container.innerHTML = '';
+  container.classList.remove('show');
+  if (!lines[0]) return;
+
+  let html = '';
+  let textCopy = `SAO HẠN NĂM 2026\n${'='.repeat(50)}\n`;
+
+  lines.forEach(line => {
+    const parts = line.split(',').map(s => s.trim());
+    if (parts.length < 2) return;
+    const name = parts[0];
+    const yr = parseInt(parts[1]);
+    const g = (parts[2] || 'nam').toLowerCase().includes('n') && (parts[2] || '').toLowerCase().includes('ữ') ? 'nu' :
+              (parts[2] || 'nam').toLowerCase().includes('nu') || (parts[2] || 'nam').toLowerCase().includes('nữ') ? 'nu' : 'nam';
+
+    // Better gender detection
+    const gRaw = (parts[2] || 'nam').toLowerCase();
+    const gFinal = (gRaw.includes('nữ') || gRaw.includes('nu') || gRaw === 'n') ? 'nu' : 'nam';
+
+    const r = getSao(yr, gFinal);
+    if (!r) {
+      html += `<div class="bulk-result-item"><div class="person-info">❌ ${name}</div><div class="person-sao">Không tìm thấy (${yr})</div></div>`;
+      return;
+    }
+    const gLabel = gFinal === 'nu' ? 'Nữ' : 'Nam';
+    html += `
+      <div class="bulk-result-item">
+        <div class="person-info">${name}<br><span style="font-size:11px;color:var(--muted)">${yr} · ${r.canChi} · ${gLabel} · ${r.tuoi} tuổi</span></div>
+        <div>
+          <div class="person-sao">${r.chinh}</div>
+          <div class="can-chi">${r.phu}</div>
+        </div>
+      </div>`;
+    textCopy += `${name} (${yr}·${gLabel}·${r.tuoi}t): ${r.chinh} – ${r.phu}\n`;
+  });
+
+  html += `<button class="btn-copy" onclick="copyText(\`${textCopy.replace(/`/g,'\\`')}\`)">📋 Sao chép kết quả</button>`;
+  container.innerHTML = html;
+  container.classList.add('show');
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Đã sao chép! Bạn có thể dán vào Zalo, Word hoặc ghi chú.');
+  }).catch(() => {
+    prompt('Sao chép nội dung bên dưới:', text);
+  });
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.activeElement.id === 'birthYear') lookup();
+});
+</script>
+</body>
+</html>
